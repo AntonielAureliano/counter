@@ -1,11 +1,8 @@
-import type { ReactNode } from "react";
+import type { ButtonProps } from "../../types/product";
 
 import styles from "./Button.module.css";
 
-type ButtonProps = {
-    handle: () => void,
-    children: ReactNode;
-};
+
 
 export const Button = ({handle, children}: ButtonProps) => {
     return (
