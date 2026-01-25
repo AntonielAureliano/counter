@@ -6,7 +6,7 @@ export const ItemCard = ({imgSrc, productText, productPrice }: Product) => {
     return (
         <div className={styles.card}>
             <img src={imgSrc} alt={productText} />
-            <div className={styles.cardinfo}>
+            <div>
                 <p className={styles.cardText}>{productText}</p>
                 <p className={styles.cardPrice}>R${productPrice}</p>
             </div>

@@ -8,9 +8,11 @@ import styles from './ListCard.module.css';
 
 export const ListCard = () => {
     const [cart, setCart] = useState<Product[]>([]);
+    const [total, setTotal] = useState(0);
 
     const handleAddCart = (item: Product) => {
-        setCart(prev => [...prev, item])
+        setCart(prev => [...prev, item]);
+        setTotal(prev => prev + item.productPrice);
     }
 
     const handleToClean = () => {
@@ -31,22 +33,26 @@ export const ListCard = () => {
                     </div>
                 ))}
             </div>
-             
-            <div className={styles.listCardCart}>
-                <h1>Carrinho</h1>
-                <div className={styles.listCardGrid}>
-                    {cart.map(item => (
-                        <div key={item.id}>
-                            <ItemCard {...item} />                            
-                        </div>
-                    ))}
+            {
+                cart.length > 0
+                &&
+                <div className={styles.listCardCart}>
+                    <h1>Carrinho</h1>
+                    <div className={styles.listCardGrid}>
+                        {cart.map(item => (
+                            <div key={item.id}>
+                                <ItemCard {...item} />                            
+                            </div>
+                        ))}
+                    </div>
+                    <p>Total: R${total}</p>
+                    <Button
+                        handle={handleToClean}
+                    >
+                        Limpar Carrinho
+                    </Button>
                 </div>
-                <Button
-                    handle={() => handleToClean}
-                >
-                    Limpar Carrinho
-                </Button>
-            </div>
+            }
         </div>
     )
 }
