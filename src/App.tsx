@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import { Button } from './components/Button';
 
 function App() {
   const [count, setCount] = useState(Number(localStorage.getItem("carrinho")));
@@ -12,13 +13,10 @@ function App() {
     <>
       <p>Valor do carrinho R${count}</p>
       <div>
-        <button
-          onClick={() => {
-            setCount(prev => prev + 1);
-          }}
-        >
-           Adicionar ao Carrinho
-        </button>
+        <Button handle={() => setCount((prev) => prev + 1)}>
+          Adicionar ao Carrinho
+        </Button>
+
         <button
           onClick={() => {
             setCount(0);
@@ -36,7 +34,9 @@ function App() {
       >
         Salvar
       </button>
-      
+      <ul>
+        
+      </ul>
     </>
   )
 }
