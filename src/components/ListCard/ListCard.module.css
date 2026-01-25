@@ -1,0 +1,16 @@
+.listCardGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.listCardCart {
+    background-color: #a5bdf893;
+    border-radius: 8px;
+    margin-top: 30px;
+    padding: 10px;
+}
+
+.listCardCart h1 {
+    font-size: 1.8rem;
+}

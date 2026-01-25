@@ -1,4 +1,4 @@
-import type { ButtonProps } from "../../types/product";
+import type { ButtonProps } from "../../types/Product";
 
 import styles from "./Button.module.css";
 

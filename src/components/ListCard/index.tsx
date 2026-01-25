@@ -1,0 +1,52 @@
+import { product } from "../../data";
+import { Button } from "../Button";
+import { ItemCard } from "../ItemCard";
+import { useState } from "react";
+import type { Product } from "../../types/Product";
+
+import styles from './ListCard.module.css';
+
+export const ListCard = () => {
+    const [cart, setCart] = useState<Product[]>([]);
+
+    const handleAddCart = (item: Product) => {
+        setCart(prev => [...prev, item])
+    }
+
+    const handleToClean = () => {
+        setCart([]);
+    }
+
+    return (
+        <div>
+            <div className={styles.listCardGrid}>
+                {product.map(item => (
+                    <div key={item.id}>
+                        <ItemCard {...item} />
+                        <Button 
+                            handle={() => handleAddCart(item)}
+                        >
+                            Adicionar ao Carrinho
+                        </Button>
+                    </div>
+                ))}
+            </div>
+             
+            <div className={styles.listCardCart}>
+                <h1>Carrinho</h1>
+                <div className={styles.listCardGrid}>
+                    {cart.map(item => (
+                        <div key={item.id}>
+                            <ItemCard {...item} />                            
+                        </div>
+                    ))}
+                </div>
+                <Button
+                    handle={() => handleToClean}
+                >
+                    Limpar Carrinho
+                </Button>
+            </div>
+        </div>
+    )
+}

@@ -1,0 +1,27 @@
+.card {
+    align-items: center;
+    background-color: #F4F6FB;
+    border-radius: 8px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    color: #1e4d2b;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    justify-content: space-around;
+    text-align: center;
+    padding: 1rem;    
+}
+
+.card img {
+    border-radius: 8px;
+    max-width: 150px;
+}
+
+.cardText {
+    color: #0A1F44;
+    font-size: 1.125rem;
+}
+
+.cardPrice {
+    color: #1E40AF;
+}

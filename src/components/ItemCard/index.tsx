@@ -1,9 +1,15 @@
-import type { Product } from "../../types/product";
+import type { Product } from "../../types/Product";
 
-export const ItemCard = (product: Product) => {
-    <div>
-        <img src={product.imgSrc} alt={product.imgAlt} />
-        <p>{product.productText}</p>
-        <p>{product.productPrice}</p>
-    </div>
+import styles from "./ItemCard.module.css";
+
+export const ItemCard = ({imgSrc, productText, productPrice }: Product) => {
+    return (
+        <div className={styles.card}>
+            <img src={imgSrc} alt={productText} />
+            <div className={styles.cardinfo}>
+                <p className={styles.cardText}>{productText}</p>
+                <p className={styles.cardPrice}>R${productPrice}</p>
+            </div>
+        </div>
+    )
 }
